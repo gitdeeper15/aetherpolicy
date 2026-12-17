@@ -1,0 +1,14 @@
+:root {
+    --primary: hsl(211.0, 69.5%, 55.2%);
+    --secondary: hsl(251.0, 59.5%, 60.2%);
+    --accent: hsl(236.0, 69.5%, 63.2%);
+    --bg: hsl(0, 0%, 8%);
+    --surface: hsl(0, 0%, 12%);
+    --text: hsl(0, 0%, 88%);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: monospace;
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aetherpolic-y.netlify.app/sitemap.xml

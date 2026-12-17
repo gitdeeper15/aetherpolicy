@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherPolicy — Decentralized Policy Lifecycle and Enforcement</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+    <style>
+        :root{--paper:#fff;--paper-alt:#fbfbf8;--footer-bg:#fdfcf7;--ink:#10241a;--ink-soft:#4a6b5a;--line:#dcebe1;--accent:#198754;--accent-light:#20a366;--accent-soft:#e7f3ec;--code-bg:#f3f9f5;--ok:#2e7d32;--warn:#b26a00;--bad:#b3261e;--serif:'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif;--mono:'JetBrains Mono','Fira Code','Courier New',monospace;--maxw:840px}
+        *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+        body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.75;-webkit-font-smoothing:antialiased}
+        a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}a:hover{color:var(--accent-light)}
+        .navbar{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:100}
+        .nav-container{max-width:var(--maxw);margin:0 auto;padding:1.15rem 1.5rem;display:flex;align-items:baseline;justify-content:space-between}
+        .logo{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--ink);text-decoration:none}
+        .logo span{color:var(--accent)}
+        .nav-links{display:flex;gap:1.75rem;list-style:none}
+        .nav-links a{font-family:var(--mono);font-size:.78rem;color:var(--ink-soft);text-decoration:none;text-transform:uppercase;letter-spacing:.08em}
+        .nav-links a:hover{color:var(--ink)}
+        .nav-links a.active{color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:2px}
+        main{max-width:var(--maxw);margin:0 auto;padding:3rem 1.5rem 4rem}
+        .hero{padding-bottom:2.5rem;border-bottom:1px solid var(--line);margin-bottom:2.5rem}
+        .hero .badge{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft);margin-bottom:1.25rem;display:block}
+        .hero h1{font-family:var(--serif);font-size:2.6rem;font-weight:700;line-height:1.15;margin-bottom:.75rem;color:var(--accent)}
+        .hero .subtitle{font-style:italic;font-size:1.15rem;color:var(--ink-soft);margin-bottom:1rem}
+        .hero p{color:var(--ink-soft);font-size:1rem}
+        section{margin-bottom:2.5rem}
+        section h3{font-family:var(--mono);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:1rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+        section h4{font-family:var(--serif);font-size:1.15rem;font-weight:700;margin:1.5rem 0 .6rem;color:var(--ink)}
+        p{margin-bottom:1rem}
+        blockquote{border-left:3px solid var(--accent);padding:.5rem 1rem;margin:1.25rem 0;background:var(--accent-soft);font-style:italic;color:var(--ink)}
+        table{width:100%;border-collapse:collapse;font-size:.95rem;margin-bottom:1rem}
+        th,td{padding:.55rem .4rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+        th{font-family:var(--mono);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+        code{font-family:var(--mono)}
+        ul,ol{padding-inline-start:1.4rem;margin-bottom:1rem}
+        li{margin:.2rem 0}
+        .note{border-left:3px solid var(--accent);padding:.75rem 1rem;background:var(--accent-soft);font-size:.95rem;color:var(--ink-soft);margin:1.25rem 0}
+        .pill{display:inline-block;font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;padding:.1rem .5rem;border-radius:2px;border:1px solid var(--line);background:var(--paper-alt);color:var(--ink-soft)}
+        .pill.ok{color:var(--ok);border-color:#cfe3cf;background:#eef6ee}
+        .pill.warn{color:var(--warn);border-color:#f0dfc0;background:#fdf6ec}
+        .pill.bad{color:var(--bad);border-color:#eac7c3;background:#fbeeec}
+        .figure-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0}
+        .figure-grid img{width:100%;border:1px solid var(--line);border-radius:4px}
+        .figure-grid .caption{font-size:.8rem;color:var(--ink-soft);margin-top:.4rem}
+        .footer{border-top:1px solid var(--line);background:var(--footer-bg);color:var(--ink);padding:2.5rem 1.5rem 1rem;margin-top:3rem}
+        .footer-container{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+        .footer-brand h3{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--accent);margin-bottom:.5rem}
+        .footer-brand p{font-size:.9rem;color:var(--ink-soft);line-height:1.6}
+        .footer-section h3{font-family:var(--mono);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:.75rem}
+        .footer-section ul{list-style:none;padding:0;margin:0}
+        .footer-section li{margin:.3rem 0}
+        .footer-section a{font-size:.9rem;color:var(--ink);text-decoration:none}
+        .footer-section a:hover{color:var(--accent);text-decoration:underline}
+        .footer-bottom{max-width:var(--maxw);margin:0 auto;padding-top:1rem;border-top:1px solid var(--line);font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em}
+        @media (max-width:680px){body{font-size:16px}.nav-links{display:none}.hero h1{font-size:2rem}.footer-container{grid-template-columns:1fr;gap:1.5rem}.figure-grid{grid-template-columns:1fr}}
+    </style>
+
+    <meta name="description" content="Falsification-first investigation of policy definition, evaluation, enforcement, revocation, and conflict resolution in multi-agent systems. Phase 4 (undetermined).">
+    <meta name="author" content="Samir Baladi">
+    <meta name="theme-color" content="#198754">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AetherPolicy">
+    <meta property="og:title" content="AetherPolicy — Decentralized Policy Lifecycle and Enforcement">
+    <meta property="og:description" content="Falsification-first investigation of policy definition, evaluation, enforcement, revocation, and conflict resolution in multi-agent systems. Phase 4 (undetermined).">
+    <meta property="og:url" content="https://aetherpolic-y.netlify.app/">
+    <meta property="og:image" content="https://aetherpolic-y.netlify.app/assets/Fig1_Nine_Dimensions.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AetherPolicy — Decentralized Policy Lifecycle and Enforcement">
+    <meta name="twitter:description" content="Falsification-first investigation of policy definition, evaluation, enforcement, revocation, and conflict resolution in multi-agent systems. Phase 4 (undetermined).">
+    <meta name="twitter:image" content="https://aetherpolic-y.netlify.app/assets/Fig1_Nine_Dimensions.png">
+
+    <link rel="canonical" href="https://aetherpolic-y.netlify.app/">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">🛡️ <span>AetherPolicy</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="documentation.html">Documentation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <span class="badge">Research Repository · v0.1.0 · Phase 4 (Undetermined)</span>
+            <h1>🛡️ AetherPolicy</h1>
+            <p class="subtitle">Decentralized Policy Lifecycle and Enforcement for Autonomous Agent Systems</p>
+            <p><em>A Falsification-First Investigation of Policy Definition, Evaluation, Enforcement, Revocation, and Conflict Resolution in Multi-Agent Software Ecosystems</em></p>
+        </div>
+
+        <section>
+            <h3>Status of this Repository</h3>
+            <blockquote>
+                <strong>Status: Architectural Investigation.</strong> This is a <strong>research repository</strong>, not a software repository. No implementation is planned unless the architectural investigation supports it.
+                <br><br>
+                <strong>Decision: (E) undetermined (interim).</strong>
+            </blockquote>
+            <p><em>"AetherPolicy is a candidate, not a result."</em></p>
+        </section>
+
+        <section>
+            <h3>Overview</h3>
+            <p><strong>AetherPolicy</strong> is the <strong>ninth project (candidate)</strong> of the Aether family. It investigates whether a decentralized policy lifecycle gap genuinely exists between governance authority (AetherGovern) and runtime monitoring (AetherRuntime).</p>
+            <p><strong>AetherPolicy is not a replacement for AetherIdentity</strong> (the eighth project). AetherIdentity remains the eighth project, with its architectural independence still unresolved.</p>
+            <p>This repository is a <strong>research repository</strong>. It contains no <code>src/</code>, no <code>tests/</code>, no <code>experiments/</code>. It will not contain them unless the investigation concludes that AetherPolicy is independent.</p>
+            <p>The paper (v0.1.0) is published on Zenodo: <a href="https://doi.org/10.5281/zenodo.24160047">10.5281/zenodo.24160047</a>. Mirror on Figshare: <a href="https://doi.org/10.6084/m9.figshare.35009833">10.6084/m9.figshare.35009833</a>.</p>
+        </section>
+
+        <section>
+            <h3>Central Question</h3>
+            <blockquote>
+                How can policies be transformed from declarative rules into evaluable, enforceable, and revocable operational constraints across decentralized autonomous agent systems?
+            </blockquote>
+            <p>The central question has four clauses, mapping to the failure conditions:</p>
+            <table>
+                <tr><th>Clause</th><th>Condition</th></tr>
+                <tr><td>(i) Not already specified</td><td>P-F1</td></tr>
+                <tr><td>(ii) Does not decompose into AetherGovern and AetherRuntime</td><td>P-F2, P-F3</td></tr>
+                <tr><td>(iii) No central policy decision point</td><td>P-F4</td></tr>
+                <tr><td>(iv) Observable benefit</td><td>P-F5</td></tr>
+            </table>
+            <p>A positive answer needs all four. A negative answer on any one is sufficient to reject the candidate.</p>
+        </section>
+
+        <section>
+            <h3>Five Functions (Initial Scope)</h3>
+            <p>The paper labels the functions <strong>Fn1–Fn5</strong> (not P1–P5), to avoid a clash with the propositions P1–P2 and the failure conditions P-F1 to P-F5.</p>
+            <table>
+                <tr><th>#</th><th>Function</th><th>Question</th></tr>
+                <tr><td>Fn1</td><td>Policy Definition</td><td>How is a policy expressed as a rule that can be evaluated?</td></tr>
+                <tr><td>Fn2</td><td>Policy Evaluation</td><td>How is a policy determined to apply to an action and its context?</td></tr>
+                <tr><td>Fn3</td><td>Policy Enforcement</td><td>How is a disallowed action prevented or restricted?</td></tr>
+                <tr><td>Fn4</td><td>Policy Revocation</td><td>How is an authorization withdrawn during operation?</td></tr>
+                <tr><td>Fn5</td><td>Policy Conflict Resolution</td><td>How are conflicting policies resolved?</td></tr>
+            </table>
+            <p>These five are <strong>not</strong> assumed to be complete, independent, or necessary. A later phase may drop one, merge two, or add a sixth.</p>
+        </section>
+
+        <section>
+            <h3>Failure Conditions (P-F1 to P-F5)</h3>
+            <table>
+                <tr><th>ID</th><th>Claim under test</th><th>Status</th></tr>
+                <tr><td>P-F1</td><td>Non-redundancy</td><td><span class="pill ok">Not falsified (author's reading of own records)</span></td></tr>
+                <tr><td>P-F2</td><td>Orthogonality to verification and governance</td><td><span class="pill ok">Not falsified (remainder may be small)</span></td></tr>
+                <tr><td>P-F3</td><td>Boundary with governance</td><td><span class="pill warn">Not falsified (most fragile)</span></td></tr>
+                <tr><td>P-F4</td><td>Decentralizability</td><td><span class="pill ok">Not falsified (residuals: revocation window, honest enforcer)</span></td></tr>
+                <tr><td>P-F5</td><td>Observable benefit</td><td><span class="pill bad">Untested</span></td></tr>
+            </table>
+            <div class="note">
+                <strong>"Not falsified" is a weaker status than "confirmed". "Untested" is not a pass.</strong>
+                The paper's decision rule: the candidate is accepted as an independent dimension only if all five conditions have been tested and none falsified, with P-F5 supported by measured results. With four conditions not falsified by argument alone, one untested, and one fragile, the third case applies: <strong>(E) undetermined</strong>.
+            </div>
+        </section>
+
+        <section>
+            <h3>Propositions P1–P2</h3>
+            <table>
+                <tr><th>#</th><th>Proposition</th><th>Status</th></tr>
+                <tr><td>P1</td><td>Determinism of local policy evaluation</td><td>Proof sketch (near-trivial; content in the purity conditions)</td></tr>
+                <tr><td>P2</td><td>Irreducible conflict-resolution anchor</td><td>Proof sketch (symmetry argument; small model)</td></tr>
+            </table>
+            <p><strong>P1</strong> is close to trivial: it says that a pure function of its inputs is a function of its inputs. Its content is in the conditions (Pur1–Pur4), which real policy engines can violate.</p>
+            <p><strong>P2</strong> states that any deterministic, binary conflict-resolution function rests on an asymmetric rule that the conflicting policies cannot supply: an irreducible anchor. The anchor is a decision about standing, which the paper notes is plausibly a governance matter. This cuts <strong>against</strong> independence.</p>
+            <p>Neither is machine-checked.</p>
+        </section>
+
+        <section>
+            <h3>Decision (Phase 4)</h3>
+            <p><strong>AetherPolicy is classified as (E) undetermined (interim).</strong></p>
+            <p>The evidence is insufficient to accept AetherPolicy as an independent dimension, and insufficient to reject it. A test is needed to decide.</p>
+
+            <h4>Why insufficient to accept:</h4>
+            <ul>
+                <li>P-F5 is untested: no benefit has been observed.</li>
+                <li>P-F3 is fragile: two of five functions straddle the boundary with governance.</li>
+                <li>The attempts at P-F1 and P-F2 are arguments by the author about the author's own records.</li>
+                <li>The propositions are small (P1 near-trivial; P2 cuts against independence).</li>
+                <li>AetherIdentity, which supplies one of the three inputs, is itself unresolved.</li>
+            </ul>
+
+            <h4>Why insufficient to reject:</h4>
+            <ul>
+                <li>No failure condition has been falsified.</li>
+                <li>The comparison found a remainder after composition with the neighbours (P-F2).</li>
+                <li>The decentralization argument did not reach a requirement for a central decision point (P-F4).</li>
+                <li>The rejection would rest on the same author's reading that is here judged insufficient to accept.</li>
+            </ul>
+
+            <div class="note">
+                <strong>"Undetermined" is not a failure.</strong> It states that the evidence is insufficient to decide, and names what is missing.
+            </div>
+        </section>
+
+        <section>
+            <h3>What This Repository Does Not Claim</h3>
+            <ul>
+                <li>That AetherPolicy is an independent architectural dimension.</li>
+                <li>That the five functions are complete, independent, or necessary.</li>
+                <li>That the boundaries with AetherGovern, AetherIdentity, and AetherRuntime are sufficient.</li>
+                <li>That the gap is genuine.</li>
+                <li>That implementation should begin.</li>
+                <li>Any observed benefit (P-F5 is untested).</li>
+                <li>Any causal effect.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Boundaries with the Aether Family</h3>
+            <p>The following four boundaries are the initial points of contact. They are not assumed to be sufficient.</p>
+            <table>
+                <tr><th>Dimension</th><th>Responsibility</th><th>AetherPolicy's relation</th></tr>
+                <tr><td><strong>AetherGovern</strong></td><td>Authority to issue policy, and governance of that authority</td><td>AetherPolicy consumes the authority; it does not issue it</td></tr>
+                <tr><td><strong>AetherIdentity</strong></td><td>Determination of agent identity</td><td>AetherPolicy evaluates against the identity of the acting agent</td></tr>
+                <tr><td><strong>AetherRuntime</strong></td><td>Runtime monitoring</td><td>AetherPolicy may use runtime observations as context; enforcement may trigger runtime actions</td></tr>
+                <tr><td><strong>AetherPolicy</strong></td><td>Policy evaluation, enforcement, and lifecycle management</td><td>This is the candidate's proposed responsibility</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Related Aether Projects</h3>
+            <table>
+                <tr><th>#</th><th>Project</th><th>Status</th><th>DOI</th></tr>
+                <tr><td>1</td><td>AetherGit</td><td>Foundational</td><td>10.5281/zenodo.23976986</td></tr>
+                <tr><td>2</td><td>AetherFlow</td><td>Foundational</td><td>10.5281/zenodo.23979129</td></tr>
+                <tr><td>3</td><td>AetherProof</td><td>Foundational</td><td>10.5281/zenodo.24013124</td></tr>
+                <tr><td>4</td><td>AetherMesh</td><td>Foundational</td><td>10.5281/zenodo.24038038</td></tr>
+                <tr><td>5</td><td>AetherGovern</td><td>Foundational</td><td>10.5281/zenodo.24054524</td></tr>
+                <tr><td>6</td><td>AetherRuntime</td><td>Foundational</td><td>10.5281/zenodo.24078477</td></tr>
+                <tr><td>7</td><td>AetherOrchestrate</td><td>Foundational</td><td>10.5281/zenodo.24095399</td></tr>
+                <tr><td>8</td><td>AetherIdentity</td><td>Candidate (paper + v2.0.0)</td><td>10.5281/zenodo.24102739</td></tr>
+                <tr><td>9</td><td><strong>AetherPolicy</strong></td><td>Candidate (paused at phase 4)</td><td>10.5281/zenodo.24160047</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Figures</h3>
+            <div class="figure-grid">
+                <div><img src="assets/Fig1_Nine_Dimensions.png" alt="Fig1"><div class="caption">Fig 1 — The nine functional dimensions of the Aether family</div></div>
+                <div><img src="assets/Fig2_Policy_Lifecycle.png" alt="Fig2"><div class="caption">Fig 2 — The policy lifecycle in AetherPolicy</div></div>
+                <div><img src="assets/Fig3_Five_Functions.png" alt="Fig3"><div class="caption">Fig 3 — The five functions of AetherPolicy (Fn1–Fn5)</div></div>
+                <div><img src="assets/Fig4_Boundaries.png" alt="Fig4"><div class="caption">Fig 4 — AetherPolicy and its boundaries</div></div>
+                <div><img src="assets/Fig5_Falsification_Procedure.png" alt="Fig5"><div class="caption">Fig 5 — The falsification procedure (P-F1 to P-F5)</div></div>
+                <div><img src="assets/Fig6_Phase_Status.png" alt="Fig6"><div class="caption">Fig 6 — Phase status (paused at Phase 4)</div></div>
+                <div><img src="assets/Fig7_Decision_Outcomes.png" alt="Fig7"><div class="caption">Fig 7 — The five Phase 4 outcomes and the evidence each needs</div></div>
+                <div><img src="assets/Fig8_Overlap_Matrix.png" alt="Fig8"><div class="caption">Fig 8 — Overlap of the five functions with existing records</div></div>
+                <div><img src="assets/Fig9_Evaluation_Design.png" alt="Fig9"><div class="caption">Fig 9 — Scenarios mapped to metrics and failure conditions</div></div>
+            </div>
+        </section>
+
+        <section>
+            <h3>Quick Links</h3>
+            <table>
+                <tr><th>Platform</th><th>Link</th></tr>
+                <tr><td>Zenodo</td><td><a href="https://doi.org/10.5281/zenodo.24160047">10.5281/zenodo.24160047</a></td></tr>
+                <tr><td>Figshare</td><td><a href="https://doi.org/10.6084/m9.figshare.35009833">10.6084/m9.figshare.35009833</a></td></tr>
+                <tr><td>GitHub</td><td><a href="https://github.com/gitdeeper15/aetherpolicy">gitdeeper15/aetherpolicy</a></td></tr>
+                <tr><td>GitLab</td><td><a href="https://gitlab.com/gitdeeper15/aetherpolicy">gitlab.com/gitdeeper15/aetherpolicy</a></td></tr>
+                <tr><td>Codeberg</td><td><a href="https://codeberg.org/gitdeeper15/aetherpolicy">codeberg.org/gitdeeper15/aetherpolicy</a></td></tr>
+                <tr><td>Bitbucket</td><td><a href="https://bitbucket.org/gitdeeper15/aetherpolicy">bitbucket.org/gitdeeper15/aetherpolicy</a></td></tr>
+                <tr><td>Website</td><td><a href="https://aetherpolic-y.netlify.app">aetherpolic-y.netlify.app</a></td></tr>
+                <tr><td>ORCID</td><td><a href="https://orcid.org/0009-0003-8903-0029">0009-0003-8903-0029</a></td></tr>
+            </table>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>AetherPolicy</h3>
+                <p>Decentralized Policy Lifecycle and Enforcement for Autonomous Agent Systems. A falsification-first investigation; the paper is a hypothesis, not a result.</p>
+                <p style="margin-top:1rem;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em">Version 0.1.0 · November 2026</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="documentation.html">Documentation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Repositories</h3>
+                <ul>
+                    <li><a href="https://github.com/gitdeeper15/aetherpolicy">GitHub</a></li>
+                    <li><a href="https://gitlab.com/gitdeeper15/aetherpolicy">GitLab</a></li>
+                    <li><a href="https://codeberg.org/gitdeeper15/aetherpolicy">Codeberg</a></li>
+                    <li><a href="https://bitbucket.org/gitdeeper15/aetherpolicy">Bitbucket</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://doi.org/10.5281/zenodo.24160047">Zenodo DOI</a></li>
+                    <li><a href="https://doi.org/10.6084/m9.figshare.35009833">Figshare DOI</a></li>
+                    <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 AetherPolicy | Samir Baladi | CC-BY-4.0</p>
+        </div>
+    </footer>
+</body>
+</html>

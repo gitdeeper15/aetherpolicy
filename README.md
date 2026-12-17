@@ -287,7 +287,8 @@ GitHub gitdeeper15/aetherpolicy
 GitLab gitlab.com/gitdeeper15/aetherpolicy
 Codeberg codeberg.org/gitdeeper15/aetherpolicy
 Bitbucket bitbucket.org/gitdeeper15/aetherpolicy
-Website aetherpolic-y.netlify.app
+Website (primary) https://gitdeeper15.github.io/aetherpolicy/
+Website (backup)  https://aetherpolic-y.netlify.app/
 Zenodo 10.5281/zenodo.24160047
 
 ---
